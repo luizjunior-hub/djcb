@@ -136,3 +136,29 @@ strong{color:var(--fg)}
 /* Logo (lettering grafite) no lugar do título em texto */
 .hero h1.logo{margin:18px 0 20px;line-height:0}
 .hero h1.logo img{display:block;width:min(56vw,380px);height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+
+/* ===== Visão do contratante: resumo, player, passos, FAQ, formulário ===== */
+.quick{padding-top:28px;padding-bottom:12px}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.85rem;background:rgba(20,22,26,.75);color:var(--fg)}
+.player{display:block;width:100%;height:300px;border:0;border-radius:8px;background:#14161a;margin-bottom:16px}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:20px 0 20px 52px;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:18px;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#1a1204;font-weight:700;display:grid;place-items:center}
+.steps b{display:block;font-size:1.2rem;font-weight:500}
+.steps p{margin-top:4px;font-size:.95rem}
+.faq details p{padding-bottom:4px}
+.quote{display:grid;gap:14px;margin:24px 0}
+.quote label{display:grid;gap:6px;font-size:.85rem;color:var(--mut)}
+.quote input,.quote select{min-height:48px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:#14161a;color:var(--fg);font:inherit;font-size:16px;color-scheme:dark}
+.quote input:focus,.quote select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.quote .btn{border:0;font:inherit;font-weight:700;width:100%}
+.err{color:#f2a5a5;font-size:.9rem}
+.contacts{margin-top:4px}
+.fab{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.45);transform:translateY(150%);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s}
+.fab.on{transform:none;opacity:1;pointer-events:auto}
+.foot{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+
+/* evita rolagem lateral causada pela faixa inclinada */
+main{overflow-x:clip}
+.sec h2{text-wrap:balance}

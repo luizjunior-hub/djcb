@@ -12,6 +12,33 @@ document.querySelectorAll("[data-wa]").forEach((el) => {
 });
 document.getElementById("soundcloud").href = CONFIG.soundcloud;
 
+// ===== Formulário de orçamento => mensagem pronta no WhatsApp =====
+(() => {
+  const form = document.getElementById("quote"), err = document.getElementById("quote-err");
+  if (!form) return;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const nome = (f.get("nome") || "").trim(), cidade = (f.get("cidade") || "").trim();
+    if (!nome || !cidade) { err.hidden = false; return; }
+    err.hidden = true;
+    const d = f.get("data");
+    const data = d ? d.split("-").reverse().join("/") : "a definir";
+    const msg = `Fala CB! Quero um orçamento.\nNome: ${nome}\nEvento: ${f.get("tipo")}\nData: ${data}\nCidade: ${cidade}`;
+    window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  });
+})();
+
+// ===== Botão flutuante: só aparece depois do hero e some na seção de contratar =====
+(() => {
+  const fab = document.querySelector(".fab"), hero = document.querySelector(".hero"), cta = document.getElementById("contratar");
+  if (!fab || !("IntersectionObserver" in window)) return;
+  let inHero = true, inCta = false;
+  const upd = () => fab.classList.toggle("on", !inHero && !inCta);
+  new IntersectionObserver(([e]) => { inHero = e.isIntersecting; upd(); }, { threshold: 0.15 }).observe(hero);
+  new IntersectionObserver(([e]) => { inCta = e.isIntersecting; upd(); }, { threshold: 0.2 }).observe(cta);
+})();
+
 // ===== CANVAS: carrossel de fotos no hero + disco que percorre a página =====
 (() => {
   const hero = document.querySelector(".hero");

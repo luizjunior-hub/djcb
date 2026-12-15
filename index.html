@@ -3,8 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>DJ CB — Da rua para a pista</title>
-  <meta name="description" content="DJ CB: open format com identidade urbana e mashups autorais. Consulte datas pelo WhatsApp.">
+  <title>DJ CB — Open format, hip hop e mashups autorais | Contrate</title>
+  <meta name="description" content="DJ CB: open format com hip hop, brasilidades, house, reggae e dancehall. Mashups autorais no SoundCloud. Peça orçamento pelo WhatsApp para clubs, festas, bares e eventos privados.">
+  <meta name="theme-color" content="#0c0d0f">
+  <link rel="icon" type="image/png" href="logo-djcb-disco.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DJ CB — Da rua para a pista">
+  <meta property="og:description" content="Open format, hip hop e mashups autorais. Peça seu orçamento pelo WhatsApp.">
+  <meta property="og:image" content="https://luizjunior-hub.github.io/djcb/og.jpg">
+  <meta property="og:url" content="https://luizjunior-hub.github.io/djcb/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -33,6 +41,18 @@
   </header>
 
   <main>
+    <section class="wrap quick" aria-label="Resumo">
+      <ul class="chips">
+        <li>Open format</li>
+        <li>Hip hop · Brasilidades · House · Reggae · Dancehall</li>
+        <li>Ituverava-SP</li>
+      </ul>
+      <div class="contacts">
+        <a class="btn" href="#contratar">Pedir orçamento</a>
+        <a class="ig" href="#som">Ouvir um set ↓</a>
+      </div>
+    </section>
+
     <section class="wrap sec" id="quem">
       <div class="split">
         <div>
@@ -68,6 +88,7 @@
       <p class="kicker">Som</p>
       <h2>Mashups<br>autorais</h2>
       <figure class="fig r54"><img src="soundsystem.jpg" alt="DJ CB agachado entre duas caixas de som antigas, com CDs no chão sobre fundo verde" width="1155" height="1200" loading="lazy" decoding="async" style="object-position:50% 45%"><figcaption>Sound system</figcaption></figure>
+      <iframe class="player" title="DJ CB no SoundCloud" loading="lazy" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fdj-cb-772315274&amp;color=%23d9a441&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
       <a class="set" id="soundcloud" href="#" target="_blank" rel="noopener">
         <span><b>Mashups autorais</b><small>Disponível no SoundCloud</small></span><span>Ouvir →</span>
       </a>
@@ -84,14 +105,45 @@
       </div>
     </section>
 
+    <section class="wrap sec" id="como">
+      <p class="kicker">Como contratar</p>
+      <h2>Do primeiro contato<br>à data fechada</h2>
+      <ol class="steps">
+        <li><b>Conte sobre o evento</b><p>Tipo de evento, data e cidade. Leva um minuto pelo formulário ou direto no WhatsApp.</p></li>
+        <li><b>Alinhe os detalhes</b><p>Confirmamos a disponibilidade da data e combinamos o formato do set para o seu público.</p></li>
+        <li><b>Feche e reserve a data</b><p>Com tudo combinado, a data fica reservada para você.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap sec" id="duvidas">
+      <p class="kicker">Dúvidas comuns</p>
+      <h2>Antes de<br>fechar</h2>
+      <div class="faq">
+        <details><summary>Que tipo de som o DJ CB toca?</summary><p>Open format do começo ao fim, com identidade urbana: hip hop, rap, funk, reggae, dancehall, house, brasilidades e mashups autorais.</p></details>
+        <details><summary>Para quais eventos posso contratar?</summary><p>Clubs, festas, bares e eventos privados.</p></details>
+        <details><summary>Como peço um orçamento?</summary><p>Preencha o formulário logo abaixo ou chame direto no WhatsApp com tipo de evento, data e cidade.</p></details>
+        <details><summary>Onde posso ouvir antes de fechar?</summary><p>Os mashups autorais estão no SoundCloud, aqui na página. O dia a dia está no Instagram @djcb___.</p></details>
+      </div>
+    </section>
+
     <section class="wrap sec cta" id="contratar">
       <div class="split">
         <div>
           <p class="kicker">Vamos fechar</p>
-          <h2>Leve a energia do CB<br>pro seu evento</h2>
+          <h2>Leve a energia do CB pro seu evento</h2>
           <p><strong>Open format</strong> do começo ao fim. Clubs, festas, bares e eventos privados.</p>
+          <form class="quote" id="quote" novalidate>
+            <label>Seu nome<input name="nome" autocomplete="name" placeholder="Como posso te chamar?"></label>
+            <label>Tipo de evento
+              <select name="tipo"><option>Club / balada</option><option>Bar</option><option>Festa privada</option><option>Outro</option></select>
+            </label>
+            <label>Data do evento<input type="date" name="data"></label>
+            <label>Cidade<input name="cidade" autocomplete="address-level2" placeholder="Onde vai ser?"></label>
+            <p class="err" id="quote-err" role="alert" hidden>Preencha seu nome e a cidade para eu montar a mensagem.</p>
+            <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+          </form>
           <div class="contacts">
-            <a class="btn" data-wa="Fala CB! Quero contratar você para um evento.">Contrate agora</a>
+            <a class="btn btn--ghost" data-wa="Fala CB! Quero contratar você para um evento.">Chamar direto</a>
             <a class="ig" href="https://www.instagram.com/djcb___/" target="_blank" rel="noopener">@djcb___</a>
           </div>
         </div>
@@ -100,7 +152,9 @@
     </section>
   </main>
 
-  <footer class="wrap foot"><span>DJ·CB — Open format · Ituverava</span><span>©</span></footer>
+  <footer class="wrap foot"><span>DJ CB — Open format · Ituverava-SP</span><span>© 2026</span></footer>
+
+  <a class="btn fab" data-wa="Fala CB! Quero um orçamento para um evento." aria-label="Pedir orçamento pelo WhatsApp">Orçamento no WhatsApp</a>
 
 <script src="main.js"></script>
 </body>
