@@ -3,8 +3,9 @@ const CONFIG = {
   whatsapp: "5516988393643",              // DDI + DDD + número, só dígitos
   soundcloud: "https://soundcloud.com/dj-cb-772315274",  // link do perfil no SoundCloud
   reels: [
-    // cole aqui os links dos reels do Instagram, entre aspas e separados por vírgula. Ex.:
-    // "https://www.instagram.com/reel/XXXXXXXXXXX/",
+    "https://www.instagram.com/reel/DgyMdtAtXpv/",
+    "https://www.instagram.com/reel/Db3-F39N1r4/",
+    "https://www.instagram.com/reel/DdpPukXtzJk/",
   ],
 };
 
