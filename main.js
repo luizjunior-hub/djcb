@@ -1,7 +1,7 @@
 // ===== CONFIGURAÇÃO =====
 const CONFIG = {
   whatsapp: "5516988393643",              // DDI + DDD + número, só dígitos
-  soundcloud: "https://soundcloud.com/",  // link do perfil no SoundCloud
+  soundcloud: "https://soundcloud.com/dj-cb-772315274",  // link do perfil no SoundCloud
 };
 
 // Botões com data-wa => link do WhatsApp com mensagem pronta
@@ -18,6 +18,8 @@ document.getElementById("soundcloud").href = CONFIG.soundcloud;
   const cvH = document.getElementById("hero-cv"), cH = cvH.getContext("2d");
   const cvD = document.getElementById("disc-cv"), cD = cvD.getContext("2d");
   const imgs = [...document.querySelectorAll("#hero-imgs img")];
+  const logo = new Image(); logo.src = "logo-djcb-disco.png";
+  logo.onload = () => { if (W) drawDisc(); };
   const dotsBox = document.querySelector(".dots");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -121,11 +123,15 @@ document.getElementById("soundcloud").href = CONFIG.soundcloud;
     c.strokeStyle = `rgba(${WINE},.8)`; c.lineWidth = R * 0.02; circle(R * 0.345);
     c.fillStyle = `rgb(${MUSTARD})`; circle(R * 0.3, true);
     c.strokeStyle = "rgba(12,13,15,.35)"; c.lineWidth = 2; circle(R * 0.26);
-    c.fillStyle = INK; c.font = `700 ${R * 0.12}px ${FONT}`;
-    c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("DJ CB", 0, 0);
+    if (logo.complete && logo.naturalWidth) {
+      const lw = R * 0.27, lh = lw * logo.naturalHeight / logo.naturalWidth;
+      c.drawImage(logo, -lw / 2, -lh / 2, lw, lh);
+    } else {
+      c.fillStyle = INK; c.font = `700 ${R * 0.12}px ${FONT}`;
+      c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("DJ CB", 0, 0);
+    }
     arcText(c, "OPEN FORMAT · MASHUPS", R * 0.2, 0, R * 0.032, INK);
     arcText(c, "DA RUA PARA A PISTA", R * 0.2, Math.PI, R * 0.032, INK);
-    c.fillStyle = BG; circle(R * 0.022, true);
   }
 
   function drawDisc() {

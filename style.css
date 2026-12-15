@@ -1,0 +1,138 @@
+:root{
+  --bg:#0c0d0f; --fg:#f4f4f2; --mut:#9a9aa2; --line:#25262a; --acc:#d9a441;--wine:#7a1f2e;--navy:#1b2240;
+  --font:"Space Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--font);
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+h1{font-size:clamp(2.6rem,9vw,5rem);line-height:1;letter-spacing:-.03em;font-weight:700}
+h2{font-size:clamp(1.5rem,4vw,2rem);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin-bottom:16px}
+h3{font-size:1.1rem;font-weight:500}
+p{color:var(--mut);max-width:60ch}
+.tag{font-size:.9rem;color:var(--acc);margin-bottom:16px}
+.lead{font-size:1.1rem;margin:20px 0 32px}
+
+/* Hero: canvas com a foto atrás do título */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+#hero-cv{position:absolute;inset:0;width:100%;height:100%}
+.hero__text{position:relative;z-index:1;padding-top:96px;padding-bottom:max(48px,env(safe-area-inset-bottom))}
+.hero h1{font-size:min(19vw,12rem);line-height:.95;letter-spacing:-.04em;white-space:nowrap;margin:20px 0 28px -.04em}
+.hero .lead{max-width:30ch;margin:0 0 28px;color:#c9c9cf}
+
+/* Botões */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;
+  background:var(--acc);color:#1a1204;font-weight:700;text-decoration:none;border-radius:999px;
+  cursor:pointer;transition:transform .15s,opacity .15s;
+}
+.btn:hover{opacity:.9}.btn:active{transform:scale(.97)}
+.btn--ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn--ghost:hover{border-color:var(--acc);opacity:1}
+
+/* Seções */
+.sec{padding-top:56px;padding-bottom:56px;border-top:1px solid var(--line)}
+.links{list-style:none;display:grid;gap:8px}
+.links a{display:block;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:1.1rem}
+.links a:hover{color:var(--acc)}
+
+.list{list-style:none}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.list p{font-size:.95rem}
+
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px}
+
+.cta{text-align:center}
+.cta h2{margin-bottom:24px}
+.foot{display:flex;justify-content:space-between;padding-top:24px;padding-bottom:40px;color:var(--mut);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media(max-width:520px){.list li{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Estilo editorial (referência Pop-D) ===== */
+body{overflow-x:hidden}
+strong{color:var(--fg)}
+.nav{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;margin:0 auto}
+.nav__logo{font-weight:700;letter-spacing:.02em;text-decoration:none}
+.nav__cta{font-size:.9rem;border:1px solid var(--line);border-radius:999px;padding:8px 18px;text-decoration:none;background:rgba(12,13,15,.6)}
+.nav__cta:hover{border-color:var(--acc)}
+.meta{display:flex;justify-content:space-between;gap:16px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);max-width:none}
+.hero h1{font-size:min(23vw,13rem);margin:18px 0 20px -.04em}
+.hero .lead{font-size:clamp(1.15rem,3.4vw,1.6rem);line-height:1.25;max-width:24ch;margin:0 0 12px;color:#e4e4e6}
+.hero .lead strong{color:var(--acc)}
+.sub{max-width:36ch;font-size:.95rem;margin-bottom:28px}
+.contacts{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+.ig{color:var(--mut);text-decoration:none}.ig:hover{color:var(--acc)}
+.kicker{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:16px}
+.sec h2{font-size:clamp(2.2rem,7vw,4rem);line-height:.98;letter-spacing:-.03em;margin-bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.stats b{display:block;font-size:clamp(2.2rem,9vw,3.8rem);line-height:1;color:var(--acc)}
+.stats span{font-size:.85rem;color:var(--mut)}
+.venues{list-style:none;margin-bottom:32px}
+.venues li{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.venues span{color:var(--mut);font-size:.85rem}
+.venues b{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:500}
+.venues em{font-style:normal;color:var(--mut);font-size:.9rem}
+.set{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px;border:1px solid var(--line);border-radius:4px;text-decoration:none}
+.set:hover{border-color:var(--acc)}
+.set b{display:block;font-size:1.15rem}.set small{color:var(--mut)}
+.set span:last-child{color:var(--acc);white-space:nowrap}
+.strip{overflow:hidden;background:var(--acc);color:#1a1204;padding:14px 0;transform:rotate(-1.2deg) scale(1.03);margin:40px 0}
+.strip div{display:flex;width:max-content;animation:mq 26s linear infinite;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:pre}
+@keyframes mq{to{transform:translateX(-50%)}}
+.cta{text-align:left;border-top:0}
+.cta p:not(.kicker){margin-bottom:28px}
+.cta h2{margin-bottom:20px}
+
+/* ===== Disco percorre a página ===== */
+#disc-cv{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero,main,.foot{position:relative;z-index:1}
+.more{margin-top:14px}
+.shows{list-style:none}
+.shows li{padding:20px 0;border-bottom:1px solid var(--line)}
+.shows b{display:block;font-size:clamp(1.25rem,4vw,1.7rem);font-weight:500}
+.shows p{margin-top:6px;font-size:.95rem;max-width:56ch}
+
+/* ===== Fotos: cada uma com a sua identidade ===== */
+.fig{position:relative;margin:0;overflow:hidden;border-radius:4px;background:#14161a;border:1px solid var(--line)}
+.fig img{display:block;width:100%;height:100%;object-fit:cover}
+.fig::before{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(12,13,15,.75));z-index:1;pointer-events:none}
+.fig figcaption{position:absolute;left:14px;bottom:12px;z-index:2;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.r45{aspect-ratio:4/5}.r54{aspect-ratio:5/4}
+@media(min-width:760px){.r54{aspect-ratio:16/10}}
+/* duotone: foto em cinza + cor da paleta por cima */
+.tone img{filter:grayscale(1) contrast(1.08)}
+.tone::after{content:"";position:absolute;inset:0;background:var(--tone);mix-blend-mode:color;pointer-events:none}
+.t-wine{--tone:#8a2436}.t-mustard{--tone:#d9a441}.t-navy{--tone:#2a3a8c}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.split{display:grid;gap:32px;align-items:center}
+@media(min-width:760px){.split{grid-template-columns:1.1fr .9fr;gap:56px}}
+#som .fig{margin-bottom:20px}
+
+/* ===== Hero enxuto: só nome + foto ===== */
+.nav{justify-content:flex-end}
+.hero h1{font-size:min(26vw,16rem);margin:0 0 0 -.04em;line-height:.9}
+.hero__text{padding-bottom:max(40px,env(safe-area-inset-bottom))}
+.sets{margin-top:20px;max-width:36ch;color:var(--fg);font-weight:500}
+
+/* ===== Carrossel do hero ===== */
+.dots{position:absolute;right:20px;bottom:calc(28px + env(safe-area-inset-bottom));z-index:2;display:flex;gap:14px}
+.dots button{position:relative;width:12px;height:12px;padding:0;border-radius:50%;border:1px solid var(--fg);background:transparent;cursor:pointer}
+.dots button::before{content:"";position:absolute;inset:-12px}
+.dots button[aria-current="true"]{background:var(--acc);border-color:var(--acc)}
+
+/* Logo (lettering grafite) no lugar do título em texto */
+.hero h1.logo{margin:18px 0 20px;line-height:0}
+.hero h1.logo img{display:block;width:min(56vw,380px);height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
