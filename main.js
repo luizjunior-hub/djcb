@@ -2,6 +2,10 @@
 const CONFIG = {
   whatsapp: "5516988393643",              // DDI + DDD + número, só dígitos
   soundcloud: "https://soundcloud.com/dj-cb-772315274",  // link do perfil no SoundCloud
+  reels: [
+    // cole aqui os links dos reels do Instagram, entre aspas e separados por vírgula. Ex.:
+    // "https://www.instagram.com/reel/XXXXXXXXXXX/",
+  ],
 };
 
 // Botões com data-wa => link do WhatsApp com mensagem pronta
@@ -11,6 +15,24 @@ document.querySelectorAll("[data-wa]").forEach((el) => {
   el.rel = "noopener";
 });
 document.getElementById("soundcloud").href = CONFIG.soundcloud;
+
+// ===== Reels do Instagram (links em CONFIG.reels) =====
+(() => {
+  const box = document.getElementById("reels-box");
+  if (!box) return;
+  const urls = (CONFIG.reels || []).map((u) => {
+    const m = String(u).match(/instagram\.com\/(reels?|p|tv)\/([\w-]+)/);
+    return m ? `https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/` : null;
+  }).filter(Boolean);
+  if (!urls.length) return;
+  box.innerHTML = urls.map((u) =>
+    `<blockquote class="instagram-media" data-instgrm-permalink="${u}?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14"><a href="${u}" target="_blank" rel="noopener">Ver no Instagram</a></blockquote>`
+  ).join("");
+  const load = () => { const s = document.createElement("script"); s.async = true; s.src = "https://www.instagram.com/embed.js"; document.body.appendChild(s); };
+  if ("IntersectionObserver" in window)
+    new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: "400px" }).observe(box);
+  else load();
+})();
 
 // ===== Formulário de orçamento => mensagem pronta no WhatsApp =====
 (() => {
