@@ -23,6 +23,12 @@
     .social a:hover{border-color:var(--acc)}
     .social svg{width:32px;height:32px}
   </style>
+  <style>
+    .vid{position:relative;display:grid}
+    .vid button{position:absolute;inset:0;margin:auto;width:56px;height:56px;border:0;border-radius:50%;background:var(--acc);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+    .vid button::before{content:"";display:block;margin-left:22px;width:0;height:0;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #1a1204}
+    .vid button[hidden]{display:none}
+  </style>
 </head>
 <body>
   <canvas id="disc-cv" aria-hidden="true"></canvas>
@@ -84,8 +90,8 @@
         <li><b>Caneca Gelada</b></li>
       </ul>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px">
-        <video src="reel1.mp4" poster="reel1.jpg" controls playsinline preload="none" aria-label="Vídeo 1 do DJ CB" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#14161a"></video>
-        <video src="reel2.mp4" poster="reel2.jpg" controls playsinline preload="none" aria-label="Vídeo 2 do DJ CB" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#14161a"></video>
+        <video src="reel1.mp4" poster="reel1.jpg" playsinline preload="none" aria-label="Vídeo 1 do DJ CB" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#14161a"></video>
+        <video src="reel2.mp4" poster="reel2.jpg" playsinline preload="none" aria-label="Vídeo 2 do DJ CB" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#14161a"></video>
       </div>
     </section>
 
@@ -114,6 +120,16 @@
   // toca um vídeo por vez
   document.querySelectorAll("video").forEach(v => v.addEventListener("play", () =>
     document.querySelectorAll("video").forEach(o => o !== v && o.pause())));
+</script>
+<script>
+  // botão de play próprio; os controles aparecem depois do primeiro toque
+  document.querySelectorAll("video").forEach((v, i) => {
+    const box = document.createElement("div"), b = document.createElement("button");
+    box.className = "vid"; b.type = "button"; b.setAttribute("aria-label", "Tocar vídeo " + (i + 1));
+    v.before(box); box.append(v, b);
+    b.onclick = () => v.play();
+    v.addEventListener("play", () => { b.hidden = true; v.controls = true; });
+  });
 </script>
 </body>
 </html>
