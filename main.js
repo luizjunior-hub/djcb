@@ -15,7 +15,8 @@ document.querySelectorAll("[data-wa]").forEach((el) => {
   el.target = "_blank";
   el.rel = "noopener";
 });
-document.getElementById("soundcloud").href = CONFIG.soundcloud;
+const scLink = document.getElementById("soundcloud");
+if (scLink) scLink.href = CONFIG.soundcloud;
 
 // ===== Reels do Instagram (links em CONFIG.reels) =====
 (() => {
